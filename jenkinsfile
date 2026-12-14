@@ -1,0 +1,35 @@
+pipeline {
+    agente {
+        docker {
+            image 'ubuntu:latest'
+            args '--name=ubuntu1 --hostname=ubuntu1'
+        }
+    }
+    stages {
+        stage('Get System Information') {
+            steps {
+               
+                    // Machine name
+                    sh 'echo "Machine Name: $(hostname)"'
+                    
+                    // Operating systgem
+                    sh 'echo "Operating System: $(uname -o)"'
+                
+                    // sleep 1 minute
+                    sh 'sleep 60'
+            }
+        }
+    }
+    post {
+        always {
+            echo 'Pipeline finished.'
+        }
+        success {
+            echo 'Pipeline succeeded!'
+        }
+        failure {
+            echo 'Pipeline failed!'
+        }
+    }
+}
+
