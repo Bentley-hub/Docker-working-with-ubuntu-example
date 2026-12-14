@@ -1,5 +1,5 @@
 pipeline {
-    agente {
+    agent {
         docker {
             image 'ubuntu:latest'
             args '--name=ubuntu1 --hostname=ubuntu1'
@@ -12,7 +12,7 @@ pipeline {
                     // Machine name
                     sh 'echo "Machine Name: $(hostname)"'
                     
-                    // Operating systgem
+                    // Operating system
                     sh 'echo "Operating System: $(uname -o)"'
                 
                     // sleep 1 minute
